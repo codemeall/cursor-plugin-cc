@@ -1,0 +1,6 @@
+{
+  "name": "cursor-plugin-cc",
+  "description": "Compatibility metadata for the Cursor Claude Code plugin marketplace repository. The installable plugin lives at plugins/cursor/.claude-plugin/plugin.json.",
+  "version": "0.1.0",
+  "plugin": "plugins/cursor"
+}

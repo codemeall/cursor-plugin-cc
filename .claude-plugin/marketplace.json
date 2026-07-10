@@ -1,0 +1,18 @@
+{
+  "name": "cursor-plugin-cc",
+  "description": "Claude Code plugin marketplace for delegating repository-aware tasks to Cursor Agent.",
+  "owner": {
+    "name": "cursor-plugin-cc contributors"
+  },
+  "plugins": [
+    {
+      "name": "cursor",
+      "source": "./plugins/cursor",
+      "description": "Use Grok 4.5, Composer 2.5, and other Cursor models through the local Cursor Agent CLI from Claude Code.",
+      "version": "0.1.0",
+      "author": {
+        "name": "cursor-plugin-cc contributors"
+      }
+    }
+  ]
+}

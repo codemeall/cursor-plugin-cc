@@ -1,0 +1,11 @@
+{
+  "name": "cursor",
+  "description": "Delegate repository-aware review and implementation tasks to the local Cursor Agent CLI while Claude Code remains the orchestrator.",
+  "version": "0.1.0",
+  "author": {
+    "name": "cursor-plugin-cc contributors"
+  },
+  "homepage": "https://github.com/codemeall/cursor-plugin-cc",
+  "repository": "https://github.com/codemeall/cursor-plugin-cc",
+  "license": "MIT"
+}
