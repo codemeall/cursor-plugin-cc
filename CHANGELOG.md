@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Fix: Restore all plugin slash commands (/cursor:review, /cursor:rescue, etc.) by correcting --stdin-args flag parsing.
+
 ## 0.1.0
 
 - Initial Cursor Agent companion plugin for Claude Code.
