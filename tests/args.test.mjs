@@ -37,6 +37,13 @@ test('tokenizeArguments preserves quotes and rejects unclosed quotes', () => {
   assert.throws(() => tokenizeArguments('fix "unterminated'), /Unclosed/);
 });
 
+test('parseArgs exposes --stdin-args as stdinArgs and command shape allows it everywhere', () => {
+  const parsed = parseArgs(['review', '--stdin-args']);
+  assert.equal(parsed.flags.stdinArgs, true);
+  assert.doesNotThrow(() => assertCommandShape(parsed));
+  assert.doesNotThrow(() => assertCommandShape(parseArgs(['rescue', 'fix', '--stdin-args'])));
+});
+
 test('command shape validation rejects flags and arguments outside their public command', () => {
   assert.throws(
     () => assertCommandShape(parseArgs(['review', '--resume'])),

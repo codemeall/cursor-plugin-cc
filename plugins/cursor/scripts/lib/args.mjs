@@ -9,6 +9,9 @@ const BOOLEAN_FLAGS = new Set([
   '--stdin-args'
 ]);
 
+const flagKey = (token) =>
+  token.slice(2).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+
 export function parseArgs(argv) {
   const [command, ...rest] = argv;
   const flags = {};
@@ -20,13 +23,13 @@ export function parseArgs(argv) {
     if (VALUE_FLAGS.has(token)) {
       const value = rest[index + 1];
       if (!value || value.startsWith('--')) throw new Error(`${token} requires a value`);
-      flags[token.slice(2)] = value;
+      flags[flagKey(token)] = value;
       index += 1;
       continue;
     }
 
     if (BOOLEAN_FLAGS.has(token)) {
-      flags[token.slice(2)] = true;
+      flags[flagKey(token)] = true;
       continue;
     }
 
