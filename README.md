@@ -35,6 +35,26 @@ Then verify the local CLI, authentication, and model access:
 /cursor:models
 ```
 
+## Update
+
+If the plugin is already installed, refresh the marketplace and update to the latest release, then reload:
+
+```text
+/plugin marketplace update cursor-plugin-cc
+/plugin update cursor@cursor-plugin-cc
+/reload-plugins
+```
+
+If plugin update is not available, uninstall and reinstall instead:
+
+```text
+/plugin uninstall cursor@cursor-plugin-cc
+/plugin install cursor@cursor-plugin-cc
+/reload-plugins
+```
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
+
 ## Commands
 
 ```text

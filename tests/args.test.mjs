@@ -29,6 +29,20 @@ test('parseArgs rejects missing values, unknown flags, and resume/fresh together
   assert.throws(() => parseArgs(['rescue', 'x', '--resume', '--fresh']), /mutually exclusive/);
 });
 
+test('parseArgs treats everything after -- as task text', () => {
+  const parsed = parseArgs(['rescue', '--readonly', '--', 'explain', 'the', '--force', 'flag']);
+  assert.equal(parsed.task, 'explain the --force flag');
+  assert.deepEqual(parsed.flags, { readonly: true });
+
+  const flagsOnlyAfter = parseArgs(['rescue', '--', '--model', 'grok']);
+  assert.equal(flagsOnlyAfter.task, '--model grok');
+  assert.deepEqual(flagsOnlyAfter.flags, {});
+});
+
+test('unknown flag error suggests the -- separator', () => {
+  assert.throws(() => parseArgs(['rescue', 'fix', '--verbose']), /-- separator/);
+});
+
 test('tokenizeArguments preserves quotes and rejects unclosed quotes', () => {
   assert.deepEqual(
     tokenizeArguments('fix "failing login" --model composer-fast'),

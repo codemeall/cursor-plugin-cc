@@ -31,6 +31,15 @@ const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const PLUGIN_ROOT = resolve(dirname(SCRIPT_PATH), '..');
 const MARKETPLACE_ROOT = resolve(PLUGIN_ROOT, '..', '..');
 
+// Exit code contract: 0 = success, 1 = usage/internal error, 2 = the Cursor run
+// itself failed, was unavailable, or timed out. Background dispatch, status, and
+// result retrieval stay 0; job state lives in job.json.
+const EXIT_RUN_FAILED = 2;
+
+function markRunFailed() {
+  process.exitCode = EXIT_RUN_FAILED;
+}
+
 async function main() {
   let parsed = parseArgs(process.argv.slice(2));
   if (parsed.flags.stdinArgs) {
@@ -149,6 +158,7 @@ async function runMode(mode, parsed) {
   const base = parsed.flags.base || 'main';
   const context = gatherRepositoryContext({ base: mode === 'rescue' ? undefined : base });
   if (!context.repo.ok) {
+    markRunFailed();
     return ['# Cursor execution unavailable', '', 'This command must run inside a Git repository.', '', context.repo.error].join('\n');
   }
 
@@ -169,7 +179,10 @@ async function runMode(mode, parsed) {
   }
 
   const cursor = detectCursor();
-  if (!cursor.ok || !cursor.auth.ok) return unavailableMessage(cursor);
+  if (!cursor.ok || !cursor.auth.ok) {
+    markRunFailed();
+    return unavailableMessage(cursor);
+  }
 
   if (parsed.flags.background) {
     const job = await createJob({
@@ -209,6 +222,7 @@ async function runMode(mode, parsed) {
     model: parsed.flags.model,
     resumeSessionId
   });
+  if (!response.ok) markRunFailed();
   return renderExecutionResult(response);
 }
 
@@ -332,9 +346,13 @@ async function waitForJob(jobId) {
   const deadline = Date.now() + 30 * 60_000;
   while (Date.now() < deadline) {
     const job = await readJob(jobId);
-    if (['completed', 'failed', 'cancelled'].includes(job.status)) return result(jobId);
+    if (['completed', 'failed', 'cancelled'].includes(job.status)) {
+      if (job.status !== 'completed') markRunFailed();
+      return result(jobId);
+    }
     await new Promise((resolve) => setTimeout(resolve, 1500));
   }
+  markRunFailed();
   return `Timed out waiting for ${jobId}. Use /cursor:status and /cursor:result ${jobId}.`;
 }
 

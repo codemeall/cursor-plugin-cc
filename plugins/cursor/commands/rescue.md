@@ -7,7 +7,7 @@ allowed-tools: Bash Read Grep Glob
 
 # Cursor Rescue
 
-Delegate the task to Cursor Agent. The default is write-capable and uses `--trust --force --sandbox enabled`. Pass `--readonly` to use Ask mode without edits.
+Delegate the task to Cursor Agent. The default is write-capable and uses `--trust --force --sandbox enabled`. Pass `--readonly` to use Ask mode without edits. If the task text itself contains `--`-prefixed tokens, put it after a literal `--` separator (for example `rescue -- explain the --force flag`).
 
 ```!
 "${CLAUDE_PLUGIN_ROOT}/bin/cursor-companion" rescue --stdin-args <<'CURSOR_PLUGIN_ARGS'

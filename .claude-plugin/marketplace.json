@@ -9,7 +9,7 @@
       "name": "cursor",
       "source": "./plugins/cursor",
       "description": "Use Grok 4.5, Composer 2.5, and other Cursor models through the local Cursor Agent CLI from Claude Code.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "cursor-plugin-cc contributors"
       }

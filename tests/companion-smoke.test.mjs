@@ -54,3 +54,23 @@ test('review and write rescue use the fake Cursor CLI successfully', () => {
   assert.equal(rescue.status, 0, rescue.stderr || rescue.stdout);
   assert.match(rescue.stdout, /Succeeded: yes/);
 });
+
+test('a failed Cursor run exits 2 and reports Succeeded: no', () => {
+  const binDir = mkdtempSync(join(tmpdir(), 'cursor-plugin-bin-'));
+  const fake = installFake(binDir);
+  const env = { CURSOR_PLUGIN_CURSOR_COMMAND: fake, FAKE_CURSOR_BEHAVIOR: 'fail' };
+
+  const rescue = runCompanion(['rescue', 'break', 'on', 'purpose'], env);
+  assert.equal(rescue.status, 2, rescue.stderr || rescue.stdout);
+  assert.match(rescue.stdout, /Succeeded: no/);
+});
+
+test('task text after -- may contain flag-like tokens', () => {
+  const binDir = mkdtempSync(join(tmpdir(), 'cursor-plugin-bin-'));
+  const fake = installFake(binDir);
+  const env = { CURSOR_PLUGIN_CURSOR_COMMAND: fake };
+
+  const rescue = runCompanion(['rescue', '--', 'explain', 'the', '--force', 'flag'], env);
+  assert.equal(rescue.status, 0, rescue.stderr || rescue.stdout);
+  assert.match(rescue.stdout, /Succeeded: yes/);
+});
